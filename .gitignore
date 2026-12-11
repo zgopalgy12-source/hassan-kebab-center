@@ -1,0 +1,4 @@
+fotos/menu-original/
+*.zip
+node_modules/
+.netlify/
