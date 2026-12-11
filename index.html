@@ -117,13 +117,13 @@ a{color:inherit}
 @media(max-width:760px){
  .panel{clip-path:none;background:linear-gradient(180deg,rgba(158,13,25,.1) 0%,rgba(158,13,25,.1) 38%,rgba(193,18,31,.86) 62%,rgba(193,18,31,.97) 80%)}
  .hero-copy{align-items:flex-end;padding-bottom:84px}
- .hero video,.hero .poster{object-position:72% 40%}
+ .hero video,.hero .poster{object-position:50% 40%}
  .scroll-cue{display:none}
 }
 </style>
 <section class="hero px" id="inicio" aria-label="Hassan Kebab">
  <div class="lay" data-depth="0.45">
-  <img class="poster" src="poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+  <picture><source media="(max-width: 760px)" srcset="poster-mobile.jpg" width="720" height="1280"><img class="poster" src="poster.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture>
   <video id="hv" muted playsinline loop autoplay preload="auto" poster="poster.jpg" aria-hidden="true"></video>
  </div>
  <div class="lay panel" data-depth="0.18"></div>
@@ -526,7 +526,9 @@ const MENU = [
  // hero video: pick resolution, keep poster until it plays
  const v = document.getElementById('hv');
  const big = innerWidth > 760 && innerWidth * (devicePixelRatio || 1) > 1100;
- v.src = big ? 'hero-1080.mp4' : 'hero-720.mp4';
+ const phone = innerWidth <= 760; // vertical version of the top video for phones
+ if (phone) v.poster = 'poster-mobile.jpg';
+ v.src = phone ? 'hero-mobile.mp4' : big ? 'hero-1080.mp4' : 'hero-720.mp4';
  if (RM) { v.removeAttribute('autoplay'); v.pause(); }
  else {
   const p = v.play(); if (p && p.catch) p.catch(() => {});
