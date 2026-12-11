@@ -364,16 +364,20 @@ const MENU = [
 <!-- PARALLAX BAND -->
 <style>
 .band{position:relative;height:clamp(400px,52vw,560px);overflow:hidden;background:var(--red2);isolation:isolate;color:#fff}
-.band .lay{position:absolute;inset:-18% 0;will-change:transform}
-.band .lay img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+.band .lay{position:absolute;inset:-20% 0;will-change:transform}
+.band .lay img,.band .lay video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.band .lay video{opacity:0;transition:opacity .4s}
+.band .lay video.on{opacity:1}
 .band .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(158,13,25,.94) 0%,rgba(158,13,25,.55) 38%,rgba(158,13,25,0) 68%),linear-gradient(90deg,rgba(193,18,31,.35),rgba(193,18,31,0) 55%)}
 .band .msg{position:absolute;left:0;right:0;bottom:clamp(36px,6vw,64px)}
 .band h2{font-size:clamp(44px,7vw,96px)}
-.band .msg p{margin:10px 0 0;color:#FFE9E7;font-weight:500;font-size:18px}
-@media(max-width:760px){.band .lay img{object-position:38% 45%}}
+.band .msg p{margin:10px 0 0;color:#fff;font-weight:500;font-size:18px}
 </style>
 <section class="band px" aria-label="Hoje é dia de grelha">
- <div class="lay" data-depth="0.22"><img src="band.webp" alt="Espeto de kebab a assar junto às brasas" width="1280" height="720" loading="lazy" decoding="async"></div>
+ <div class="lay" data-depth="0.3">
+  <img src="band-poster.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+  <video id="bv" muted loop playsinline preload="none" poster="band-poster.jpg" aria-hidden="true"></video>
+ </div>
  <div class="shade" aria-hidden="true"></div>
  <div class="msg" data-depth="-0.04"><div class="wrap"><h2>Hoje é dia de grelha.</h2><p>Passa por cá ou leva para casa.</p></div></div>
 </section>
@@ -527,6 +531,17 @@ const MENU = [
  else {
   const p = v.play(); if (p && p.catch) p.catch(() => {});
   v.addEventListener('playing', () => { const po = document.querySelector('.hero .poster'); if (po) po.style.opacity = 0; });
+ }
+ // band video: load only when the band is near the screen; poster only with reduced motion
+ const bv = document.getElementById('bv');
+ if (bv && !RM && 'IntersectionObserver' in window) {
+  bv.addEventListener('playing', () => bv.classList.add('on'));
+  new IntersectionObserver(es => es.forEach(e => {
+   if (e.isIntersecting) {
+    if (!bv.src) { bv.src = big ? 'band-1080.mp4' : 'band-720.mp4'; }
+    const p = bv.play(); if (p && p.catch) p.catch(() => {});
+   } else if (bv.src) bv.pause();
+  }), { rootMargin: '300px 0px' }).observe(bv);
  }
  // header + call bar state
  const top = document.getElementById('top'), cb = document.getElementById('cb');
