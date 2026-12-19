@@ -6,7 +6,7 @@
 <!-- PREVIEW — remover no lançamento -->
 <meta name="robots" content="noindex, nofollow">
 <title>Hassan Kebab — Laranjeiro e Odivelas</title>
-<meta name="claude:search" content="One-page website for Hassan Kebab, a kebab and grilled-chicken restaurant with two locations near Lisbon. Visitors see a looping video of chicken on a charcoal grill, browse the full menu with prices by category, read reviews, check opening hours and get directions or call either restaurant. Red-and-white shop-sign style with condensed display type.">
+<meta name="claude:search" content="One-page website for Hassan Kebab, a kebab and grilled-chicken restaurant with two locations near Lisbon. Visitors see a looping video of chicken on a charcoal grill, browse the full menu by category, read reviews, check opening hours and get directions or call either restaurant. Red-and-white shop-sign style with condensed display type.">
 <meta name="description" content="Hassan Kebab: doner, durum, pita shoarma, hambúrgueres, frango assado, tandori e biryani. Dois restaurantes — Laranjeiro (Almada) e Odivelas. Horários, menu, contactos e direções.">
 <meta name="theme-color" content="#C1121F">
 <meta property="og:type" content="restaurant.restaurant">
@@ -184,10 +184,6 @@ a{color:inherit}
 .ino{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .item h3{font-size:27px;color:var(--wine)}
 .item p{margin:0;font-size:14.5px;line-height:1.45;color:var(--soft)}
-.prices{display:flex;flex-wrap:wrap;gap:4px 14px;margin:auto 0 0;padding:10px 0 0;list-style:none}
-.prices li{display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--soft)}
-.prices b{font:900 23px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
-.prices .more{font-size:13px;font-weight:700;color:var(--red)}
 .menu .note{margin-top:28px;color:#FFE1DE;font-size:15px}
 .menu .note a{color:#fff;font-weight:700}
 @media(max-width:640px){
@@ -195,8 +191,7 @@ a{color:inherit}
  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .item{border-radius:18px}.item .bd{padding:10px 12px 14px}
  .item h3{font-size:21px}.item p{font-size:13px}
- .prices{gap:2px 10px}.prices b{font-size:19px}.prices li{font-size:12px}
-}
+ .prices{gap:2px 10px}.prices b{font-size:19px}}
 @media(max-width:340px){.mgrid{grid-template-columns:1fr}}
 /* dialog */
 .dlg{border:0;padding:0;margin:auto;width:min(900px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:28px;background:#fff;color:var(--ink);overflow:auto;box-shadow:0 30px 80px rgba(74,10,18,.4)}
@@ -209,9 +204,6 @@ a{color:inherit}
 .dlg h3{font-size:clamp(36px,4vw,50px);color:var(--red)}
 .dlg p{margin:0;color:var(--ink);font-size:16.5px}
 .dlg .cat-l{color:var(--soft);font-size:14px;font-weight:500}
-.ptab{width:100%;border-collapse:collapse;margin-top:8px}
-.ptab td{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
-.ptab td+td{text-align:right;font:900 26px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
 .dlg .fine{font-size:13.5px;color:var(--soft);margin-top:auto;padding-top:10px}
 .dlg-x{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--wine);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(74,10,18,.2)}
 .dlg-x svg{width:20px;height:20px}
@@ -220,10 +212,10 @@ a{color:inherit}
 <section class="menu" id="menu" aria-labelledby="menu-t">
  <div class="wrap">
   <h2 id="menu-t">Menu</h2>
-  <p class="lead">O mesmo menu e os mesmos preços no Laranjeiro e em Odivelas. Halal. Escolhe uma categoria e toca num prato para ver os preços todos. Os grelhados são servidos só até às 23h30.</p>
+  <p class="lead">O mesmo menu no Laranjeiro e em Odivelas. Halal. Escolhe uma categoria e toca num prato para ver os detalhes. Os grelhados são servidos só até às 23h30.</p>
   <div class="tabs" role="tablist" aria-label="Categorias do menu" id="mtabs"></div>
   <div class="mgrid" id="mgrid" role="tabpanel" tabindex="-1"></div>
-  <p class="note">Preços da ementa impressa, iguais nos dois restaurantes. Ingredientes, alergénios e disponibilidade: liga para o <a href="tel:+351920112678">Laranjeiro (920 112 678)</a> ou para <a href="tel:+351936112201">Odivelas (936 112 201)</a>.</p>
+  <p class="note">Ingredientes, alergénios e disponibilidade: liga para o <a href="tel:+351920112678">Laranjeiro (920 112 678)</a> ou para <a href="tel:+351936112201">Odivelas (936 112 201)</a>.</p>
  </div>
  <dialog class="dlg" id="mdlg" aria-labelledby="mdlg-t">
   <button class="dlg-x" type="button" aria-label="Fechar" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
@@ -234,8 +226,7 @@ a{color:inherit}
     <h3 id="mdlg-t"></h3>
     <span class="cat-l" id="mdlg-cat"></span>
     <p id="mdlg-d"></p>
-    <table class="ptab"><tbody id="mdlg-p"></tbody></table>
-    <p class="fine">Grelhados só até às 23h30. Preços em euros, iguais no Laranjeiro e em Odivelas.</p>
+    <p class="fine">Grelhados só até às 23h30.</p>
    </div>
   </div>
  </dialog>
@@ -243,7 +234,6 @@ a{color:inherit}
 
 <script>
 /* MENU DATA — one entry per item on the printed menu (n = number on the menu).
-   prices: [label, price] exactly as printed; label "" = price printed without a label.
    img: 800×600 WebP illustration in menu/.
    foto (instead of img): path without extension to a real photo, 800×800, as .webp + .jpg fallback; alt describes the photo. */
 const CATS = [
@@ -255,51 +245,50 @@ const CATS = [
  ['extras', 'Acompanhamentos']
 ];
 const MENU = [
- { cat: 'kebab', n: 1, name: 'Doner Kebab', desc: 'Kebab no pão.', prices: [['Menu', '7,00'], ['Individual', '4,50']], foto: 'fotos/menu/doner-kebab', alt: 'Doner Kebab no pão com alface, tomate, couve roxa e molho' },
- { cat: 'kebab', n: 1, name: 'Doner Kebab Vegetariano', desc: 'A versão vegetariana do Doner Kebab, no pão.', prices: [['Menu', '7,00'], ['Individual', '4,50']], foto: 'fotos/menu/doner-vegetariano', alt: 'Doner Kebab Vegetariano no pão com alface, pimentos e cebola roxa' },
- { cat: 'kebab', n: 2, name: 'Durum Kebab', desc: 'Kebab enrolado em pão fino.', prices: [['Menu', '8,00'], ['Individual', '5,50']], foto: 'fotos/menu/durum-kebab', alt: 'Durum Kebab enrolado em pão fino, num prato branco' },
- { cat: 'kebab', n: 3, name: 'Pita Shoarma', desc: 'Shoarma servido em pão pita.', prices: [['Menu', '8,00'], ['Individual', '5,50']], foto: 'fotos/menu/pita-shoarma', alt: 'Pita Shoarma com molho, num prato' },
- { cat: 'kebab', n: 4, name: 'Doner no Prato', desc: 'A carne do espeto, servida no prato.', prices: [['Menu', '10,00'], ['Individual', '9,00']], foto: 'fotos/menu/doner-no-prato', alt: 'Doner no Prato com arroz, batata frita e salada' },
- { cat: 'kebab', n: 5, name: 'Doner Box', desc: 'Kebab na caixa, prático para levar.', prices: [['Menu', '7,00'], ['Individual', '6,00']], foto: 'fotos/menu/doner-box', alt: 'Doner Box com molho, numa caixa para levar' },
- { cat: 'hamb', n: 6, name: 'Hambúrguer Normal', desc: 'Hambúrguer simples.', prices: [['Menu', '7,50'], ['Individual', '5,50']], foto: 'fotos/menu/hamburguer-normal', alt: 'Ilustração de um hambúrguer simples no pão' },
- { cat: 'hamb', n: 7, name: 'Hambúrguer Duplo', desc: 'Hambúrguer com carne a dobrar.', prices: [['Menu', '12,00'], ['Individual', '9,00']], foto: 'fotos/menu/hamburguer-duplo', alt: 'Ilustração de um hambúrguer com duas carnes no pão' },
- { cat: 'hamb', n: 10, name: 'Hambúrguer de Frango', desc: 'Hambúrguer de frango.', prices: [['Menu', '7,50'], ['Individual', '5,50']], foto: 'fotos/menu/hamburguer-frango', alt: 'Hambúrguer de frango grelhado com queijo, alface e tomate' },
- { cat: 'hamb', n: 11, name: 'Eggburguer', desc: 'Hambúrguer com ovo.', prices: [['Menu', '8,50'], ['Individual', '6,50']], foto: 'fotos/menu/eggburguer', alt: 'Eggburguer com ovo estrelado, queijo derretido e alface' },
- { cat: 'hamb', n: 12, name: 'Hambúrguer no Prato', desc: 'Hambúrguer servido no prato.', prices: [['Menu', '10,00'], ['Individual', '9,00']], foto: 'fotos/menu/hamburguer-no-prato', alt: 'Hambúrguer grelhado no prato com batata frita e salada' },
- { cat: 'hamb', n: 8, name: 'Cachorro', desc: 'Cachorro-quente.', prices: [['Menu', '6,00'], ['Cachorro', '3,00']], foto: 'fotos/menu/cachorro', alt: 'Cachorro-quente com ketchup e mostarda, com batata frita' },
- { cat: 'hamb', n: 9, name: 'Nuggets (4 peças)', desc: 'Nuggets, 4 peças.', prices: [['Menu', '6,00'], ['Individual', '3,00']], foto: 'fotos/menu/nuggets', alt: 'Nuggets de frango panados num prato' },
- { cat: 'hamb', n: 28, name: 'Pizza', desc: 'Pizza em menu ou individual, e em tamanho familiar.', prices: [['Menu', '10,00'], ['Individual', '9,00'], ['Menu familiar', '15,00'], ['Individual', '14,00']], img: 'menu/pizza.webp' },
- { cat: 'pratos', n: 13, name: 'Bitoque de Vitela ou Peru', desc: 'Bitoque de vitela ou de peru, servido no prato.', prices: [['Menu', '12,00'], ['Individual', '11,00']], foto: 'fotos/menu/bitoque', alt: 'Bitoque com ovo estrelado, batata frita e arroz' },
- { cat: 'pratos', n: 19, name: 'Costeleta de Novilho', desc: 'Costeleta de novilho grelhada.', prices: [['Menu', '15,00'], ['Individual', '14,00']], foto: 'fotos/menu/costeleta-novilho', alt: 'Ilustração de uma costeleta grelhada no prato com batata frita' },
- { cat: 'frango', n: 18, name: 'Frango Assado', desc: 'Frango assado na grelha, inteiro ou meio.', prices: [['1 frango', '11,00'], ['1/2 frango', '6,00']], foto: 'fotos/menu/frango-assado', alt: 'Frango assado na grelha com batata frita e arroz' },
- { cat: 'frango', n: 15, name: '1/2 Frango Assado', desc: 'Meio frango assado na grelha.', prices: [['Menu', '11,00'], ['Individual', '10,00']], foto: 'fotos/menu/meio-frango', alt: 'Ilustração de meio frango assado no prato com batata frita' },
- { cat: 'frango', n: 16, name: 'Espetada de Frango', desc: 'Espetada de frango grelhada.', prices: [['Menu', '11,00'], ['Individual', '10,00']], foto: 'fotos/menu/espetada-frango', alt: 'Espetadas de frango grelhadas com alecrim' },
- { cat: 'frango', n: 14, name: 'Panado de Frango', desc: 'Panado de frango, servido no prato.', prices: [['Menu', '10,00'], ['Individual', '9,00']], foto: 'fotos/menu/panado-frango', alt: 'Panado de frango com batata assada e tomate, numa tábua de madeira' },
- { cat: 'frango', n: 17, name: 'Menu Familiar', desc: 'Menu familiar de frango assado.', prices: [['Menu', '22,00'], ['', '21,00']], foto: 'fotos/menu/menu-familiar', alt: 'Ilustração de um frango assado inteiro com batata frita e arroz' },
- { cat: 'tandori', n: 20, name: 'Prawn Biryani', desc: 'Biryani de camarão.', prices: [['Menu', '12,00'], ['Individual', '11,00']], img: 'menu/prawn-biryani.webp' },
- { cat: 'tandori', n: 21, name: 'Tandori Mix', desc: 'Mistura de grelhados tandori.', prices: [['Menu', '20,00'], ['Individual', '12,00']], img: 'menu/tandori-mix.webp' },
- { cat: 'tandori', n: 22, name: 'Chicken Biryani', desc: 'Biryani de frango.', prices: [['Menu', '10,00'], ['Individual', '9,50']], img: 'menu/chicken-biryani.webp' },
- { cat: 'tandori', n: 23, name: 'Chicken Tandori', desc: 'Frango tandori.', prices: [['Prato', '9,00']], img: 'menu/chicken-tandori.webp' },
- { cat: 'tandori', n: 24, name: 'Butter Chicken', desc: 'Butter chicken, servido no prato.', prices: [['Prato', '9,00']], img: 'menu/butter-chicken.webp' },
- { cat: 'tandori', n: 25, name: 'Chicken Tikka', desc: 'Frango tikka.', prices: [['Prato', '9,00']], img: 'menu/chicken-tikka.webp' },
- { cat: 'tandori', n: 26, name: 'Bife Caril', desc: 'Bife em caril.', prices: [['Prato', '9,00']], img: 'menu/bife-caril.webp' },
- { cat: 'tandori', n: 27, name: 'Sekkabba', desc: 'Sekkabba, servido no prato.', prices: [['Prato', '10,00']], img: 'menu/sekkabba.webp' },
- { cat: 'tandori', n: 29, name: 'Chana Masala', desc: 'Grão-de-bico em masala.', prices: [['Prato', '7,00']], img: 'menu/chana-masala.webp' },
- { cat: 'tandori', n: 30, name: 'Chicken Sag', desc: 'Frango com espinafres (sag).', prices: [['Prato', '9,00']], img: 'menu/chicken-sag.webp' },
- { cat: 'tandori', n: 31, name: 'Malai Tikka', desc: 'Malai tikka, servido no prato.', prices: [['Prato', '9,00']], img: 'menu/malai-tikka.webp' },
- { cat: 'tandori', n: 32, name: 'Prawn Tandori', desc: 'Camarão tandori.', prices: [['Prato', '13,00']], img: 'menu/prawn-tandori.webp' },
- { cat: 'tandori', n: 33, name: 'Dal', desc: 'Dal de lentilhas.', prices: [['Prato', '6,00']], img: 'menu/dal.webp' },
- { cat: 'tandori', n: 34, name: 'Gambas', desc: 'Gambas, servidas no prato.', prices: [['Prato', '12,00']], img: 'menu/gambas.webp' },
- { cat: 'extras', n: null, name: 'Batata Frita', desc: 'Meia dose, dose ou dose grande.', prices: [['1/2 dose', '2,50'], ['1 dose', '3,50'], ['Dose grande', '6,00']], img: 'menu/batata.webp' },
- { cat: 'extras', n: null, name: 'Arroz', desc: 'Uma dose ou dose grande.', prices: [['1 dose', '3,50'], ['Dose grande', '6,00']], img: 'menu/arroz.webp' },
- { cat: 'extras', n: null, name: 'Nan e Ruti', desc: 'Pão nan normal, de queijo, de alho ou de cebola, butternan e ruti.', prices: [['Nan normal', '1,80'], ['Nan de queijo', '2,80'], ['Nan de alho', '2,00'], ['Nan de cebola', '2,00'], ['Butternan', '2,50'], ['Ruti', '1,50']], img: 'menu/nan.webp' }
+ { cat: 'kebab', n: 1, name: 'Doner Kebab', desc: 'Kebab no pão.', foto: 'fotos/menu/doner-kebab', alt: 'Doner Kebab no pão com alface, tomate, couve roxa e molho' },
+ { cat: 'kebab', n: 1, name: 'Doner Kebab Vegetariano', desc: 'A versão vegetariana do Doner Kebab, no pão.', foto: 'fotos/menu/doner-vegetariano', alt: 'Doner Kebab Vegetariano no pão com alface, pimentos e cebola roxa' },
+ { cat: 'kebab', n: 2, name: 'Durum Kebab', desc: 'Kebab enrolado em pão fino.', foto: 'fotos/menu/durum-kebab', alt: 'Durum Kebab enrolado em pão fino, num prato branco' },
+ { cat: 'kebab', n: 3, name: 'Pita Shoarma', desc: 'Shoarma servido em pão pita.', foto: 'fotos/menu/pita-shoarma', alt: 'Pita Shoarma com molho, num prato' },
+ { cat: 'kebab', n: 4, name: 'Doner no Prato', desc: 'A carne do espeto, servida no prato.', foto: 'fotos/menu/doner-no-prato', alt: 'Doner no Prato com batata frita e salada' },
+ { cat: 'kebab', n: 5, name: 'Doner Box', desc: 'Kebab na caixa, prático para levar.', foto: 'fotos/menu/doner-box', alt: 'Doner Box com molho, numa caixa para levar' },
+ { cat: 'hamb', n: 6, name: 'Hambúrguer Normal', desc: 'Hambúrguer simples.', foto: 'fotos/menu/hamburguer-normal', alt: 'Hambúrguer de vaca com queijo, tomate, cebola roxa e alface' },
+ { cat: 'hamb', n: 7, name: 'Hambúrguer Duplo', desc: 'Hambúrguer com carne a dobrar.', foto: 'fotos/menu/hamburguer-duplo', alt: 'Hambúrguer Duplo com duas carnes, queijo e tomate' },
+ { cat: 'hamb', n: 10, name: 'Hambúrguer de Frango', desc: 'Hambúrguer de frango.', foto: 'fotos/menu/hamburguer-frango', alt: 'Hambúrguer de frango panado com queijo, alface e tomate' },
+ { cat: 'hamb', n: 11, name: 'Eggburguer', desc: 'Hambúrguer com ovo.', foto: 'fotos/menu/eggburguer', alt: 'Eggburguer com ovo estrelado, queijo derretido e alface' },
+ { cat: 'hamb', n: 12, name: 'Hambúrguer no Prato', desc: 'Hambúrguer servido no prato.', foto: 'fotos/menu/hamburguer-no-prato', alt: 'Hambúrguer grelhado no prato com batata frita e salada' },
+ { cat: 'hamb', n: 8, name: 'Cachorro', desc: 'Cachorro-quente.', foto: 'fotos/menu/cachorro', alt: 'Cachorro-quente com ketchup e mostarda, com batata frita' },
+ { cat: 'hamb', n: 9, name: 'Nuggets (4 peças)', desc: 'Nuggets, 4 peças.', foto: 'fotos/menu/nuggets', alt: 'Nuggets de frango panados num prato' },
+ { cat: 'hamb', n: 28, name: 'Pizza', desc: 'Pizza em menu ou individual, e em tamanho familiar.', img: 'menu/pizza.webp' },
+ { cat: 'pratos', n: 13, name: 'Bitoque de Vitela ou Peru', desc: 'Bitoque de vitela ou de peru, servido no prato.', foto: 'fotos/menu/bitoque', alt: 'Bitoque com ovo estrelado, batata frita e arroz' },
+ { cat: 'pratos', n: 19, name: 'Costeleta de Novilho', desc: 'Costeleta de novilho grelhada.', foto: 'fotos/menu/costeleta-novilho', alt: 'Ilustração de uma costeleta grelhada no prato com batata frita' },
+ { cat: 'frango', n: 18, name: 'Frango Assado', desc: 'Frango assado na grelha, inteiro ou meio.', foto: 'fotos/menu/frango-assado', alt: 'Frango assado inteiro na grelha, num prato' },
+ { cat: 'frango', n: 15, name: '1/2 Frango Assado', desc: 'Meio frango assado na grelha.', foto: 'fotos/menu/meio-frango', alt: 'Meio frango assado no prato com batata frita e salada' },
+ { cat: 'frango', n: 16, name: 'Espetada de Frango', desc: 'Espetada de frango grelhada.', foto: 'fotos/menu/espetada-frango', alt: 'Espetadas de frango grelhadas com alecrim' },
+ { cat: 'frango', n: 14, name: 'Panado de Frango', desc: 'Panado de frango, servido no prato.', foto: 'fotos/menu/panado-frango', alt: 'Panado de frango com batata assada e tomate, numa tábua de madeira' },
+ { cat: 'frango', n: 17, name: 'Menu Familiar', desc: 'Menu familiar de frango assado.', foto: 'fotos/menu/menu-familiar', alt: 'Ilustração de um frango assado inteiro com batata frita e arroz' },
+ { cat: 'tandori', n: 20, name: 'Prawn Biryani', desc: 'Biryani de camarão.', img: 'menu/prawn-biryani.webp' },
+ { cat: 'tandori', n: 21, name: 'Tandori Mix', desc: 'Mistura de grelhados tandori.', img: 'menu/tandori-mix.webp' },
+ { cat: 'tandori', n: 22, name: 'Chicken Biryani', desc: 'Biryani de frango.', img: 'menu/chicken-biryani.webp' },
+ { cat: 'tandori', n: 23, name: 'Chicken Tandori', desc: 'Frango tandori.', img: 'menu/chicken-tandori.webp' },
+ { cat: 'tandori', n: 24, name: 'Butter Chicken', desc: 'Butter chicken, servido no prato.', img: 'menu/butter-chicken.webp' },
+ { cat: 'tandori', n: 25, name: 'Chicken Tikka', desc: 'Frango tikka.', img: 'menu/chicken-tikka.webp' },
+ { cat: 'tandori', n: 26, name: 'Bife Caril', desc: 'Bife em caril.', img: 'menu/bife-caril.webp' },
+ { cat: 'tandori', n: 27, name: 'Sekkabba', desc: 'Sekkabba, servido no prato.', img: 'menu/sekkabba.webp' },
+ { cat: 'tandori', n: 29, name: 'Chana Masala', desc: 'Grão-de-bico em masala.', img: 'menu/chana-masala.webp' },
+ { cat: 'tandori', n: 30, name: 'Chicken Sag', desc: 'Frango com espinafres (sag).', img: 'menu/chicken-sag.webp' },
+ { cat: 'tandori', n: 31, name: 'Malai Tikka', desc: 'Malai tikka, servido no prato.', img: 'menu/malai-tikka.webp' },
+ { cat: 'tandori', n: 32, name: 'Prawn Tandori', desc: 'Camarão tandori.', img: 'menu/prawn-tandori.webp' },
+ { cat: 'tandori', n: 33, name: 'Dal', desc: 'Dal de lentilhas.', img: 'menu/dal.webp' },
+ { cat: 'tandori', n: 34, name: 'Gambas', desc: 'Gambas, servidas no prato.', img: 'menu/gambas.webp' },
+ { cat: 'extras', n: null, name: 'Batata Frita', desc: 'Meia dose, dose ou dose grande.', img: 'menu/batata.webp' },
+ { cat: 'extras', n: null, name: 'Arroz', desc: 'Uma dose ou dose grande.', img: 'menu/arroz.webp' },
+ { cat: 'extras', n: null, name: 'Nan e Ruti', desc: 'Pão nan normal, de queijo, de alho ou de cebola, butternan e ruti.', img: 'menu/nan.webp' }
 ];
 {
  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
  const tabs = document.getElementById('mtabs'), grid = document.getElementById('mgrid');
  const dlg = document.getElementById('mdlg');
  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
- const eur = p => p + ' €';
  const catName = id => CATS.find(c => c[0] === id)[1];
  // tabs (roving tabindex, arrow keys)
  tabs.innerHTML = CATS.map(([id, label], i) => {
@@ -309,7 +298,6 @@ const MENU = [
  const tabEls = [...tabs.children];
  tabEls.forEach(t => t.classList.add('tab'));
  function card(m, idx) {
-  const shown = m.prices.slice(0, 2), extra = m.prices.length - shown.length;
   return `<button type="button" class="item" data-i="${idx}" aria-haspopup="dialog">
    ${m.foto ? `<picture><source srcset="${esc(m.foto)}.webp" type="image/webp"><img class="sq" src="${esc(m.foto)}.jpg" alt="${esc(m.alt)}" width="800" height="800" loading="lazy" decoding="async"></picture>`
     : `<img src="${esc(m.img)}" alt="" width="800" height="600" loading="lazy" decoding="async">`}
@@ -317,7 +305,6 @@ const MENU = [
     ${m.n ? `<span class="ino">Nº ${m.n}</span>` : ''}
     <h3>${esc(m.name)}</h3>
     <p>${esc(m.desc)}</p>
-    <ul class="prices">${shown.map(([l, p]) => `<li>${l ? esc(l) : ''} <b>${eur(p)}</b></li>`).join('')}${extra ? `<li class="more">+${extra} ${extra === 1 ? 'preço' : 'preços'}</li>` : ''}</ul>
    </span></button>`;
  }
  let current = null, swapT;
@@ -353,7 +340,6 @@ const MENU = [
   document.getElementById('mdlg-t').textContent = m.name;
   document.getElementById('mdlg-cat').textContent = catName(m.cat);
   document.getElementById('mdlg-d').textContent = m.desc;
-  document.getElementById('mdlg-p').innerHTML = m.prices.map(([l, p]) => `<tr><td>${l ? esc(l) : '&nbsp;'}</td><td>${eur(p)}</td></tr>`).join('');
   dlg.showModal();
  });
  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
