@@ -1,3 +1,2 @@
-# PREVIEW — remover no lançamento
 User-agent: *
-Disallow: /
+Allow: /
